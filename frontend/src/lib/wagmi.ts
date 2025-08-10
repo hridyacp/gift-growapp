@@ -1,17 +1,19 @@
-import { createClient, configureChains } from "wagmi";
-import { publicProvider } from "wagmi/providers/public";
-import { base } from "viem/chains";
-import { createPublicClient, http } from "viem";
+import { http, createConfig } from 'wagmi'
+import { baseSepolia } from 'wagmi/chains' // Import Base Sepolia
+import { metaMask, injected } from 'wagmi/connectors' // Import MetaMask connector
 
-const rpcUrl = import.meta.env.VITE_BASE_RPC_URL || "https://base-sepolia.public-node.com";
-
-const publicClient = createPublicClient({
-  chain: base,
-  transport: http(rpcUrl)
-});
-
-export const wagmiClient = createClient({
-  autoConnect: true,
-  publicClient
-});
-
+export const config = createConfig({
+  // 2. Add both chains to your app's configuration
+  chains: [baseSepolia],
+  transports: {
+    [baseSepolia.id]: http(),
+  },
+  connectors: [
+    metaMask({
+        dappMetadata: {
+            name: 'My Awesome Jumper Clone',
+        }
+    }),
+ 
+  ],
+})
